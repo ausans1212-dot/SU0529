@@ -17,6 +17,25 @@ export const profileData: Profile = {
 
 export const artworksData: Artwork[] = [
   {
+    id: "5",
+    title: "身體以外是純愛",
+    titleEn: "After Desire",
+    category: "連載漫畫",
+    categoryEn: "Serialized Manga",
+    imageUrl: "/images/images_07.jpg",
+    description: "三年前，她親手推開深愛自己的少年；三年後，她卻和早已長大的他，發生了一場不該開始的一夜情。",
+    descriptionEn: "Three years ago, she pushed away the boy who deeply loved her; three years later, she ended up sharing an ill-fated one-night stand with him, now all grown up.",
+    year: "2026",
+    link: "https://cxc.today/zh/@sumomo1212/book/65827",
+    platform: "CxC",
+    platformEn: "CxC",
+    status: "連載中",
+    statusEn: "Ongoing",
+    ageRestriction: true,
+    imageClassName: "object-cover",
+    imageStyle: { transform: "scale(1.22)", transformOrigin: "center 25%" }
+  },
+  {
     id: "1",
     title: "這場戀愛別有居心",
     titleEn: "This Love Has Plans",

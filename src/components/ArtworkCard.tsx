@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, type TouchEvent } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -35,11 +35,11 @@ export default function ArtworkCard({ artwork, index }: Props) {
   // Lightbox Swipe State
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
-  const handleLightboxTouchStart = (e: React.TouchEvent) => {
+  const handleLightboxTouchStart = (e: TouchEvent) => {
     setTouchStartX(e.touches[0].clientX);
   };
 
-  const handleLightboxTouchEnd = (e: React.TouchEvent) => {
+  const handleLightboxTouchEnd = (e: TouchEvent) => {
     if (touchStartX === null) return;
     const touchEndX = e.changedTouches[0].clientX;
     const diff = touchStartX - touchEndX;
@@ -389,7 +389,9 @@ export default function ArtworkCard({ artwork, index }: Props) {
                 )}
               </div>
 
-              <div className="w-full h-[1px] bg-gradient-to-r from-white/20 to-transparent my-1 shrink-0"></div>
+              {(artwork.credits || artwork.description || artwork.descriptionEn) && (
+                <div className="w-full h-[1px] bg-gradient-to-r from-white/20 to-transparent my-1 shrink-0"></div>
+              )}
 
               {artwork.credits && language === "zh" && (
                 <div className="mt-4 mb-2 text-xs font-sans text-neutral-400 tracking-wide leading-relaxed">
@@ -397,11 +399,13 @@ export default function ArtworkCard({ artwork, index }: Props) {
                 </div>
               )}
 
-              <p className="font-sans text-neutral-300 leading-relaxed text-sm whitespace-pre-line overflow-y-auto pr-2 flex-grow mt-3 text-left w-full hide-scrollbar">
-                {language === "zh"
-                  ? artwork.description
-                  : artwork.descriptionEn || artwork.description}
-              </p>
+              {(artwork.description || artwork.descriptionEn) && (
+                <p className="font-sans text-neutral-300 leading-relaxed text-sm whitespace-pre-line overflow-y-auto pr-2 flex-grow mt-3 text-left w-full hide-scrollbar">
+                  {language === "zh"
+                    ? artwork.description
+                    : artwork.descriptionEn || artwork.description}
+                </p>
+              )}
 
               {(artwork.link ||
                 artwork.link18Plus ||
